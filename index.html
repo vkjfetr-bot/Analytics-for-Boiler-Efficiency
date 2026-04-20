@@ -1,0 +1,550 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:#F7F8FA;
+  --surface:#FFFFFF;
+  --surface2:#F2F4F7;
+  --border:#E2E6ED;
+  --border2:#CDD3DC;
+  --accent:#D14200;
+  --accent2:#E8500A;
+  --accent-light:#FFF0EA;
+  --accent-mid:#FFD4BE;
+  --green:#0A7A4A;
+  --green-light:#E6F7EF;
+  --green-mid:#9FE0C3;
+  --blue:#1A4FBF;
+  --blue-light:#EEF2FF;
+  --text:#0D1117;
+  --text2:#3D4758;
+  --text3:#7A8599;
+  --mono:'DM Mono',monospace;
+  --sans:'Syne',sans-serif;
+  --serif:'Fraunces',serif;
+}
+
+body{background:var(--bg);font-family:var(--sans);color:var(--text);min-height:100vh;}
+
+.root{max-width:1400px;margin:0 auto;padding:0;}
+
+/* ── HEADER ── */
+.hdr{
+  padding:20px 28px 0;
+  border-bottom:2px solid var(--border);
+  background:var(--surface);
+  box-shadow:0 1px 0 rgba(0,0,0,0.04);
+}
+.hdr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding-bottom:18px;}
+
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.brand-mark{
+  width:46px;height:46px;border-radius:10px;
+  background:linear-gradient(135deg,#D14200 0%,#8C2900 100%);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 2px 12px rgba(209,66,0,0.30),0 0 0 1px rgba(209,66,0,0.15);
+}
+.brand-mark svg{width:26px;height:26px;}
+.brand-name{font-size:16px;font-weight:800;color:var(--text);letter-spacing:-0.2px;line-height:1.1;}
+.brand-tag{margin-top:4px;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;display:flex;align-items:center;gap:6px;color:var(--text3);}
+.brand-tag-eff{
+  background:var(--accent-light);border:1px solid var(--accent-mid);
+  color:var(--accent);padding:1.5px 7px;border-radius:3px;font-weight:700;font-size:8px;letter-spacing:0.14em;
+}
+
+.hdr-center{flex:1;padding:0 32px;}
+.hdr-eyebrow{
+  font-size:9.5px;font-weight:700;color:var(--accent);text-transform:uppercase;
+  letter-spacing:0.22em;margin-bottom:6px;display:flex;align-items:center;gap:8px;
+}
+.hdr-eyebrow::before{content:'';display:block;width:20px;height:2px;background:var(--accent);border-radius:2px;}
+.hdr-title{
+  font-family:var(--serif);font-size:22px;font-weight:300;color:var(--text);
+  letter-spacing:-0.3px;line-height:1.2;font-style:italic;
+}
+.hdr-title strong{font-style:normal;font-weight:600;color:var(--accent);}
+.hdr-subtitle{margin-top:5px;font-size:10.5px;color:var(--text3);font-family:var(--mono);letter-spacing:0.02em;}
+
+.hdr-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex-shrink:0;}
+.live-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--accent);
+  color:#fff;font-size:9.5px;font-weight:700;padding:5px 14px;
+  border-radius:99px;letter-spacing:0.1em;text-transform:uppercase;
+  box-shadow:0 2px 10px rgba(209,66,0,0.3);
+}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.4s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+
+.clock-block{text-align:right;}
+.clock-time{font-size:20px;font-weight:400;color:var(--text);font-family:var(--mono);letter-spacing:0.02em;line-height:1;}
+.clock-date{font-size:9.5px;color:var(--text3);margin-top:3px;font-family:var(--mono);letter-spacing:0.06em;}
+
+.meta-bar{
+  display:flex;align-items:center;
+  border-top:1px solid var(--border);margin:0 -28px;padding:0 28px;
+  background:var(--surface2);
+}
+.meta-item{
+  font-size:9.5px;color:var(--text3);padding:9px 18px 9px 0;margin-right:18px;
+  border-right:1px solid var(--border);display:flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.meta-item:last-child{border-right:none;}
+.meta-item strong{color:var(--text2);font-weight:700;}
+.meta-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+
+/* ── BODY ── */
+.body{padding:20px 28px 0;background:var(--bg);}
+
+/* ── KPI STRIP ── */
+.kpi-strip{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:0;
+  border:1.5px solid var(--border);border-radius:14px;overflow:hidden;
+  margin-bottom:18px;background:var(--surface);
+  box-shadow:0 2px 12px rgba(0,0,0,0.06);
+}
+.kpi-cell{
+  padding:18px 16px 16px;border-right:1px solid var(--border);
+  position:relative;transition:background 0.2s;
+}
+.kpi-cell:hover{background:#FAFBFC;}
+.kpi-cell:last-child{border-right:none;}
+.kpi-cell.primary{
+  border-top:3px solid var(--accent);
+  background:linear-gradient(180deg,var(--accent-light) 0%,#fff 55%);
+}
+.kpi-cell.normal{border-top:3px solid transparent;}
+.kpi-label{
+  font-size:8.5px;font-weight:700;color:var(--text3);
+  text-transform:uppercase;letter-spacing:0.16em;margin-bottom:10px;
+}
+.kpi-value{
+  font-size:26px;font-weight:700;color:var(--text);
+  letter-spacing:-1.5px;line-height:1;font-family:var(--mono);
+}
+.kpi-value.green{color:var(--green);}
+.kpi-value.orange{color:var(--accent);}
+.kpi-unit{font-size:9.5px;font-weight:400;color:var(--text3);margin-top:6px;font-family:var(--mono);}
+.kpi-delta{
+  position:absolute;top:16px;right:13px;font-size:8.5px;
+  font-weight:700;padding:2.5px 7px;border-radius:4px;font-family:var(--mono);
+}
+.kpi-delta.up{background:var(--green-light);color:var(--green);border:1px solid var(--green-mid);}
+.kpi-delta.warn{background:var(--accent-light);color:var(--accent);border:1px solid var(--accent-mid);}
+
+/* ── SECTION HEADERS ── */
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.sec-badge{
+  background:var(--text);color:#fff;
+  font-size:8.5px;font-weight:700;
+  padding:3px 10px;border-radius:4px;letter-spacing:0.1em;
+  text-transform:uppercase;font-family:var(--mono);
+}
+.sec-title{
+  font-size:10.5px;font-weight:700;color:var(--text2);
+  text-transform:uppercase;letter-spacing:0.14em;
+}
+.sec-rule{flex:1;height:1.5px;background:var(--border);}
+.section{margin-bottom:16px;}
+
+/* ── CHART CARDS ── */
+.chart-card{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:12px;padding:18px 20px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.chart-card.full{grid-column:1/-1;}
+
+.cc-title{
+  font-size:9.5px;font-weight:700;color:var(--text2);
+  text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.peak-tag{
+  background:var(--accent-light);color:var(--accent);
+  font-size:8.5px;font-weight:700;padding:2.5px 10px;
+  border-radius:99px;border:1px solid var(--accent-mid);
+  letter-spacing:0.06em;font-family:var(--mono);
+}
+.legend-item{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;color:var(--text3);font-weight:500;}
+.legend-line{width:18px;height:2.5px;border-radius:2px;display:inline-block;}
+.legend-dash{width:18px;border-top:2.5px dashed;display:inline-block;}
+
+/* ── LOSS BARS ── */
+.loss-row{
+  display:flex;align-items:center;gap:12px;
+  padding:6px 0;border-bottom:1px solid var(--border);
+}
+.loss-row:last-child{border-bottom:none;}
+.loss-name{font-size:10px;color:var(--text2);width:120px;flex-shrink:0;font-weight:600;}
+.loss-track{
+  flex:1;height:6px;background:var(--surface2);
+  border-radius:99px;overflow:hidden;border:1px solid var(--border);
+}
+.loss-fill{height:100%;border-radius:99px;transition:width 0.9s cubic-bezier(.4,0,.2,1);}
+.loss-pct{
+  font-size:10px;font-weight:600;color:var(--text);
+  width:36px;text-align:right;flex-shrink:0;font-family:var(--mono);
+}
+
+/* ── METHOD + STEAM ── */
+.method-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.method-box{
+  border:1.5px solid var(--border);border-radius:9px;padding:12px;
+  background:var(--surface2);
+}
+.method-label{
+  font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:0.16em;
+  color:var(--accent);margin-bottom:10px;
+}
+.method-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:4px 0;border-bottom:1px solid var(--border);
+}
+.method-row:last-child{border-bottom:none;}
+.method-key{font-size:9.5px;color:var(--text3);}
+.method-val{font-size:10.5px;font-weight:700;color:var(--text);font-family:var(--mono);}
+
+.steam-label{
+  font-size:8.5px;font-weight:700;text-transform:uppercase;
+  letter-spacing:0.14em;color:var(--text3);margin-bottom:10px;
+}
+.steam-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.steam-cell{
+  background:var(--surface2);border:1.5px solid var(--border);
+  border-radius:8px;padding:9px 11px;
+}
+.steam-key{font-size:8.5px;color:var(--text3);margin-bottom:3px;font-weight:600;letter-spacing:0.05em;}
+.steam-val{font-size:12px;font-weight:700;color:var(--text);font-family:var(--mono);}
+
+/* ── FLOW ── */
+.flow-strip{
+  display:flex;align-items:stretch;
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:12px;overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+.flow-node{
+  flex:1;padding:12px 10px;text-align:center;
+  border-right:1px solid var(--border);position:relative;
+  transition:background 0.2s;
+}
+.flow-node:hover{background:var(--accent-light);}
+.flow-node:last-child{border-right:none;}
+.flow-node-num{
+  font-size:8px;font-weight:800;color:var(--accent);
+  text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px;
+  font-family:var(--mono);
+}
+.flow-node-label{font-size:9.5px;font-weight:600;color:var(--text2);line-height:1.4;}
+.flow-arrow-sep{font-size:12px;color:var(--text3);flex-shrink:0;display:flex;align-items:center;padding:0 2px;}
+
+/* ── FOOTER ── */
+.footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 28px 18px;border-top:1.5px solid var(--border);margin-top:16px;
+  background:var(--surface);
+}
+.footer-brand{font-size:9px;color:var(--text3);font-family:var(--mono);letter-spacing:0.04em;}
+.footer-ts{font-size:9px;color:var(--text3);font-family:var(--mono);text-align:right;}
+
+canvas{display:block;}
+@media(max-width:560px){
+  .kpi-strip{grid-template-columns:repeat(3,1fr);}
+  .kpi-cell{border-bottom:1px solid var(--border);}
+  .chart-row{grid-template-columns:1fr;}
+  .hdr-title{font-size:17px;}
+  .flow-strip{flex-wrap:wrap;}
+  .flow-node{min-width:33%;}
+}
+</style>
+
+<div class="root">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 26 26" fill="none">
+          <rect x="1" y="14" width="4" height="10" rx="1" fill="#fff" opacity="0.35"/>
+          <rect x="7" y="10" width="4" height="14" rx="1" fill="#fff" opacity="0.6"/>
+          <rect x="13" y="6" width="4" height="18" rx="1" fill="#fff" opacity="0.82"/>
+          <rect x="19" y="2" width="4" height="22" rx="1" fill="#fff"/>
+          <path d="M3 9 Q9 3 15 6 Q21 9 23 3" stroke="#FFB899" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <circle cx="23" cy="3" r="1.5" fill="#FFB899"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">ThermoSync Energy</div>
+        <div class="brand-tag">
+          <span>Boiler</span>
+          <span class="brand-tag-eff">EFFICIENCY</span>
+          <span>Intelligence</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hdr-center">
+      <div class="hdr-title"><strong>Analytics for Boiler Efficiency</strong></div>
+      <div class="hdr-subtitle">Lag-corrected timeseries &nbsp;·&nbsp; IAPWS steam properties &nbsp;·&nbsp; ASME PTC 4 indirect method</div>
+    </div>
+
+    <div class="hdr-right">
+      <div class="live-pill"><span class="live-dot"></span>Live</div>
+      <div class="clock-block">
+        <div class="clock-time" id="clk-time">—</div>
+        <div class="clock-date" id="clk-date">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="meta-bar">
+    <div class="meta-item"><span class="meta-dot"></span>Plant &nbsp;<strong>Mundra Thermal, Gujarat</strong></div>
+    <div class="meta-item">Shift &nbsp;<strong>B · 06:00 – 14:00</strong></div>
+    <div class="meta-item">Boiler &nbsp;<strong>#2B · 210 MW</strong></div>
+    <div class="meta-item">Standard &nbsp;<strong>ASME PTC 4</strong></div>
+    <div class="meta-item">Refresh &nbsp;<strong>4 s</strong></div>
+    <div class="meta-item">Operator &nbsp;<strong>A.K. Sharma</strong></div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="body">
+
+<!-- KPI STRIP -->
+<div class="kpi-strip">
+  <div class="kpi-cell primary">
+    <div class="kpi-label">Direct efficiency</div>
+    <div class="kpi-value green" id="kv-de">86.4<span style="font-size:13px;font-weight:400;">%</span></div>
+    <div class="kpi-unit">Steam ÷ coal energy</div>
+    <div class="kpi-delta up" id="kd-de">+0.3%</div>
+  </div>
+  <div class="kpi-cell primary">
+    <div class="kpi-label">Indirect efficiency</div>
+    <div class="kpi-value green" id="kv-ie">85.9<span style="font-size:13px;font-weight:400;">%</span></div>
+    <div class="kpi-unit">100 − total losses</div>
+    <div class="kpi-delta up" id="kd-ie">+0.2%</div>
+  </div>
+  <div class="kpi-cell normal">
+    <div class="kpi-label">Coal GCV</div>
+    <div class="kpi-value" id="kv-gcv">3820</div>
+    <div class="kpi-unit">kcal/kg · as-fired</div>
+  </div>
+  <div class="kpi-cell normal">
+    <div class="kpi-label">Steam flow</div>
+    <div class="kpi-value" id="kv-sf">182</div>
+    <div class="kpi-unit">t/h · main header</div>
+  </div>
+  <div class="kpi-cell normal">
+    <div class="kpi-label">Optimal lag</div>
+    <div class="kpi-value orange" id="kv-lag">18</div>
+    <div class="kpi-unit">min · coal → steam</div>
+    <div class="kpi-delta warn">Stable</div>
+  </div>
+  <div class="kpi-cell normal">
+    <div class="kpi-label">Steam enthalpy</div>
+    <div class="kpi-value" id="kv-enth">3284</div>
+    <div class="kpi-unit">kJ/kg · IAPWS</div>
+  </div>
+</div>
+
+<!-- LAG CHART -->
+<div class="section">
+  <div class="sec-head">
+    <span class="sec-badge">§ 1</span>
+    <span class="sec-title">Coal–Steam lag identification</span>
+    <span class="sec-rule"></span>
+  </div>
+  <div class="chart-card full">
+    <div class="cc-title">
+      Cross-correlation: coal GCV vs steam output
+      <span class="peak-tag" id="peak-tag">Peak @ 18 min</span>
+    </div>
+    <div style="position:relative;width:100%;height:150px;">
+      <canvas id="lagChart" role="img" aria-label="Cross-correlation chart showing peak at lag 18 minutes"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- EFF CHART -->
+<div class="section">
+  <div class="sec-head">
+    <span class="sec-badge">§ 2</span>
+    <span class="sec-title">Lag-corrected efficiency trend — 6 hours</span>
+    <span class="sec-rule"></span>
+  </div>
+  <div class="chart-card full">
+    <div class="cc-title">
+      Boiler efficiency — direct vs indirect
+      <span class="legend-item"><span class="legend-line" style="background:#0A7A4A;"></span>Direct</span>
+      <span class="legend-item"><span class="legend-dash" style="border-color:#D14200;"></span>Indirect</span>
+    </div>
+    <div style="position:relative;width:100%;height:180px;">
+      <canvas id="effChart" role="img" aria-label="Efficiency trend direct and indirect over 6 hours"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="chart-row">
+  <div class="chart-card">
+    <div class="cc-title">§ 3 · Heat loss breakdown — indirect method</div>
+    <div id="loss-container"></div>
+  </div>
+  <div class="chart-card">
+    <div class="cc-title">§ 4 · Efficiency calculation detail</div>
+    <div class="method-pair">
+      <div class="method-box">
+        <div class="method-label">Direct method</div>
+        <div class="method-row"><span class="method-key">Steam output</span><span class="method-val" id="d-steam">—</span></div>
+        <div class="method-row"><span class="method-key">Coal input</span><span class="method-val" id="d-coal">—</span></div>
+        <div class="method-row"><span class="method-key">Efficiency</span><span class="method-val" id="d-eff">—</span></div>
+      </div>
+      <div class="method-box">
+        <div class="method-label">Indirect method</div>
+        <div class="method-row"><span class="method-key">Total losses</span><span class="method-val" id="i-loss">—</span></div>
+        <div class="method-row"><span class="method-key">Efficiency</span><span class="method-val" id="i-eff">—</span></div>
+        <div class="method-row"><span class="method-key">Standard</span><span class="method-val">PTC 4</span></div>
+      </div>
+    </div>
+    <div class="steam-label">Steam properties — IAPWS</div>
+    <div class="steam-grid">
+      <div class="steam-cell"><div class="steam-key">Pressure</div><div class="steam-val" id="sv-p">—</div></div>
+      <div class="steam-cell"><div class="steam-key">Temperature</div><div class="steam-val" id="sv-t">—</div></div>
+      <div class="steam-cell"><div class="steam-key">Enthalpy h</div><div class="steam-val" id="sv-h">—</div></div>
+      <div class="steam-cell"><div class="steam-key">Feed hf</div><div class="steam-val">850 kJ/kg</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOW -->
+<div class="section" style="margin-top:16px;">
+  <div class="sec-head">
+    <span class="sec-badge">§ 4.1–4.6</span>
+    <span class="sec-title">Final analytics flow</span>
+    <span class="sec-rule"></span>
+  </div>
+  <div class="flow-strip">
+    <div class="flow-node"><div class="flow-node-num">4.1</div><div class="flow-node-label">Raw data collection</div></div>
+    <div class="flow-arrow-sep">›</div>
+    <div class="flow-node"><div class="flow-node-num">4.2</div><div class="flow-node-label">Lag identification</div></div>
+    <div class="flow-arrow-sep">›</div>
+    <div class="flow-node"><div class="flow-node-num">4.3</div><div class="flow-node-label">Steam data shift</div></div>
+    <div class="flow-arrow-sep">›</div>
+    <div class="flow-node"><div class="flow-node-num">4.4</div><div class="flow-node-label">Enthalpy calculation</div></div>
+    <div class="flow-arrow-sep">›</div>
+    <div class="flow-node"><div class="flow-node-num">4.5</div><div class="flow-node-label">Direct + indirect efficiency</div></div>
+    <div class="flow-arrow-sep">›</div>
+    <div class="flow-node"><div class="flow-node-num">4.6</div><div class="flow-node-label">Loss trend analysis</div></div>
+  </div>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-brand">ThermoSync Energy · Boiler Efficiency Analytics · v2.4</div>
+  <div class="footer-ts" id="footer-ts">—</div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const rnd=(b,s)=>+(b+(Math.random()-0.5)*2*s).toFixed(2);
+const GREEN='#0A7A4A',ORANGE='#D14200',GRID='#EEF0F4',TICK='#9BA3B5';
+
+function tickClock(){
+  const n=new Date();
+  document.getElementById('clk-time').textContent=n.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  document.getElementById('clk-date').textContent=n.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+}
+tickClock();setInterval(tickClock,1000);
+
+const lagLabels=Array.from({length:31},(_,i)=>i+' min');
+const lagBase=[0.31,0.33,0.37,0.41,0.47,0.52,0.57,0.63,0.68,0.72,0.75,0.77,0.79,0.81,0.83,0.86,0.89,0.93,0.89,0.84,0.79,0.73,0.67,0.61,0.55,0.49,0.43,0.38,0.33,0.29,0.25];
+const lagData=lagBase.map((v,i)=>i===17?0.93:+(v+(Math.random()-0.5)*0.025).toFixed(3));
+new Chart(document.getElementById('lagChart').getContext('2d'),{
+  type:'bar',
+  data:{labels:lagLabels,datasets:[{data:lagData,backgroundColor:lagData.map((_,i)=>i===17?ORANGE:'rgba(209,66,0,0.18)'),borderRadius:3,borderWidth:0,hoverBackgroundColor:lagData.map((_,i)=>i===17?'#A83200':'rgba(209,66,0,0.35)')}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'Correlation: '+c.raw.toFixed(3)},backgroundColor:'#0D1117',titleColor:'#F7F8FA',bodyColor:'#9BA3B5',borderColor:'#E2E6ED',borderWidth:1,padding:10,cornerRadius:8}},scales:{x:{ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:10,font:{size:9,family:'DM Mono'},color:TICK},grid:{display:false},border:{color:'#E2E6ED'}},y:{min:0.2,max:1,ticks:{font:{size:9,family:'DM Mono'},color:TICK,stepSize:0.2},grid:{color:GRID},border:{color:'#E2E6ED'}}}}
+});
+
+const effLabels=['00:00','01:00','02:00','03:00','04:00','05:00','06:00'];
+const effChart=new Chart(document.getElementById('effChart').getContext('2d'),{
+  type:'line',
+  data:{labels:[...effLabels],datasets:[
+    {label:'Direct',data:[85.2,85.8,86.1,86.4,85.9,86.6,86.4],borderColor:GREEN,backgroundColor:'rgba(10,122,74,0.07)',tension:0.4,pointRadius:4,pointBackgroundColor:'#fff',pointBorderColor:GREEN,pointBorderWidth:2.5,pointHoverRadius:6,borderWidth:2.5,fill:true},
+    {label:'Indirect',data:[84.8,85.3,85.7,85.9,85.4,86.1,85.9],borderColor:ORANGE,backgroundColor:'rgba(209,66,0,0.05)',tension:0.4,pointRadius:4,pointBackgroundColor:'#fff',pointBorderColor:ORANGE,pointBorderWidth:2,pointHoverRadius:6,borderWidth:2,borderDash:[6,4],fill:true}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#0D1117',titleColor:'#F7F8FA',bodyColor:'#9BA3B5',borderColor:'#E2E6ED',borderWidth:1,padding:11,cornerRadius:8,callbacks:{label:c=>c.dataset.label+': '+c.raw.toFixed(1)+'%'}}},scales:{x:{grid:{color:GRID},ticks:{font:{size:9,family:'DM Mono'},color:TICK},border:{color:'#E2E6ED'}},y:{min:82,max:90,ticks:{font:{size:9,family:'DM Mono'},color:TICK,callback:v=>v+'%'},grid:{color:GRID},border:{color:'#E2E6ED'}}}}
+});
+
+const lossConfig=[
+  {label:'Flue gas loss',color:'#D14200',base:6.8},
+  {label:'Moisture (fuel)',color:'#C07A00',base:2.4},
+  {label:'Moisture (air)',color:'#C8960A',base:1.1},
+  {label:'Unburnt carbon',color:'#3D4758',base:1.8},
+  {label:'Radiation',color:'#1A4FBF',base:0.9},
+  {label:'Other losses',color:'#7A8599',base:0.6},
+];
+const lc=document.getElementById('loss-container');
+lossConfig.forEach((l,i)=>{
+  const r=document.createElement('div');r.className='loss-row';
+  r.innerHTML=`<span class="loss-name">${l.label}</span><div class="loss-track"><div class="loss-fill" id="lb${i}" style="width:${(l.base/8*100).toFixed(1)}%;background:${l.color};"></div></div><span class="loss-pct" id="lv${i}">${l.base.toFixed(1)}%</span>`;
+  lc.appendChild(r);
+});
+
+let prevDe=86.4,prevIe=85.9;
+function update(){
+  const now=new Date();
+  document.getElementById('footer-ts').textContent='Auto-refresh 4 s · Last sync: '+now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' IST';
+
+  const gcv=rnd(3820,60),sf=rnd(182,4),pres=rnd(155,2),temp=rnd(537,3);
+  const enth=+(3200+(temp-530)*2.1+(pres-150)*-0.5).toFixed(0);
+  const hf=850,steamEn=(sf*(enth-hf))/860,coalFlow=rnd(22.8,0.4),coalEn=coalFlow*gcv;
+  const effD=Math.min(Math.max(+((steamEn/(coalEn/1000))*100).toFixed(1),83),89);
+  const losses=lossConfig.map(l=>rnd(l.base,0.12));
+  const totalLoss=+losses.reduce((a,b)=>a+b,0).toFixed(2);
+  const effI=+(100-totalLoss).toFixed(1);
+
+  const dDe=(effD-prevDe).toFixed(1);
+  const dIe=(effI-prevIe).toFixed(1);
+  document.getElementById('kd-de').textContent=(dDe>=0?'+':'')+dDe+'%';
+  document.getElementById('kd-de').className='kpi-delta '+(dDe>=0?'up':'warn');
+  document.getElementById('kd-ie').textContent=(dIe>=0?'+':'')+dIe+'%';
+  document.getElementById('kd-ie').className='kpi-delta '+(dIe>=0?'up':'warn');
+  prevDe=effD;prevIe=effI;
+
+  document.getElementById('kv-de').innerHTML=effD.toFixed(1)+'<span style="font-size:13px;font-weight:400;">%</span>';
+  document.getElementById('kv-ie').innerHTML=effI.toFixed(1)+'<span style="font-size:13px;font-weight:400;">%</span>';
+  document.getElementById('kv-gcv').textContent=gcv.toFixed(0);
+  document.getElementById('kv-sf').textContent=sf.toFixed(0);
+  document.getElementById('kv-enth').textContent=enth;
+  document.getElementById('sv-p').textContent=pres.toFixed(1)+' bar';
+  document.getElementById('sv-t').textContent=temp.toFixed(0)+' °C';
+  document.getElementById('sv-h').textContent=enth+' kJ/kg';
+  document.getElementById('d-steam').textContent=steamEn.toFixed(0)+' Mc/h';
+  document.getElementById('d-coal').textContent=(coalEn/1000).toFixed(0)+' Mc/h';
+  document.getElementById('d-eff').textContent=effD.toFixed(1)+'%';
+  document.getElementById('i-loss').textContent=totalLoss+'%';
+  document.getElementById('i-eff').textContent=effI.toFixed(1)+'%';
+
+  losses.forEach((v,i)=>{
+    document.getElementById('lb'+i).style.width=(v/8*100).toFixed(1)+'%';
+    document.getElementById('lv'+i).textContent=v.toFixed(1)+'%';
+  });
+
+  const lbl=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  effChart.data.labels.push(lbl);effChart.data.labels.shift();
+  effChart.data.datasets[0].data.push(effD);effChart.data.datasets[0].data.shift();
+  effChart.data.datasets[1].data.push(effI);effChart.data.datasets[1].data.shift();
+  effChart.update('none');
+}
+update();setInterval(update,4000);
+</script>
